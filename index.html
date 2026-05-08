@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAMAD ALI | Portfolio</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='80'%3E🤖%3C/text%3E%3C/svg%3E">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --primary: #00ffff; --accent: #8b5cf6; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background: #000; color: white; overflow-x: hidden; cursor: none; }
+
+        /* Background Effects */
+        .matrix {
+            position: fixed; inset: 0; z-index: -20; opacity: 0.1;
+            background-image: linear-gradient(var(--primary) 1px, transparent 1px), linear-gradient(90deg, var(--primary) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        #particles-js { position: fixed; inset: 0; z-index: -15; }
+
+        /* Navigation Style */
+        nav {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Cursor */
+        .cursor {
+            width: 20px; height: 20px; border: 2px solid var(--primary); border-radius: 50%;
+            position: fixed; pointer-events: none; transform: translate(-50%, -50%);
+            z-index: 9999; box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all .8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .typing {
+            overflow: hidden; white-space: nowrap; border-right: 3px solid var(--primary);
+            width: 0; animation: typing 4s steps(40, end) infinite alternate;
+        }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+
+        /* Skill Progress Bars */
+        .skill-container { background: rgba(255,255,255,0.1); height: 8px; border-radius: 10px; overflow: hidden; margin-top: 8px; }
+        .skill-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 2s ease-in-out; }
+
+        @media (max-width: 768px) { .cursor { display: none; } body { cursor: auto; } }
+    </style>
+</head>
+<body>
+
+    <div id="loader" style="position:fixed;inset:0;background:black;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+        <h1 style="font-size:1.5rem;color:cyan;font-weight:900;letter-spacing:5px;">SYSTEM LOADING...</h1>
+        <div style="width: 200px; height: 2px; background: #222; margin-top: 20px;">
+            <div id="loader-bar" style="width: 0%; height: 100%; background: cyan; transition: width 0.5s;"></div>
+        </div>
+    </div>
+
+    <div id="particles-js"></div>
+    <div class="matrix"></div>
+    <div class="cursor"></div>
+
+    <nav class="fixed top-0 w-full z-50 p-5 flex justify-between items-center border-b border-white/10">
+        <div class="text-cyan-400 font-black text-xl tracking-tighter ml-4">HAMAD.ALI</div>
+        
+        <div class="hidden md:flex gap-10 text-xs font-bold uppercase tracking-widest mr-4">
+            <a href="#home" class="text-white hover:text-cyan-400 transition duration-300">Home</a>
+            <a href="#about" class="text-white hover:text-cyan-400 transition duration-300">About</a>
+            <a href="#skills" class="text-white hover:text-cyan-400 transition duration-300">Skills</a>
+            <a href="#projects" class="text-white hover:text-cyan-400 transition duration-300">Projects</a>
+        </div>
+
+        <div class="md:hidden text-cyan-400 font-bold">MENU</div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center px-6">
+        <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <h1 class="text-6xl md:text-8xl font-black mb-4 uppercase">HAMAD ALI</h1>
+                <div class="h-10 mb-6"><p class="typing text-xl text-gray-400">Full-Stack Web & App Developer</p></div>
+                <div class="flex gap-4">
+                    <a href="#projects" class="px-8 py-3 bg-cyan-500 text-black font-bold rounded-lg hover:shadow-[0_0_20px_#00ffff] transition">PORTFOLIO</a>
+                    <a href="#about" class="px-8 py-3 border border-white/20 rounded-lg hover:bg-white/5 transition">WHO AM I?</a>
+                </div>
+            </div>
+            <div class="flex justify-center reveal">
+                <div class="w-72 h-72 rounded-full border-4 border-cyan-400 shadow-[0_0_50px_rgba(0,255,255,0.2)] flex items-center justify-center overflow-hidden">
+                    <img src="https://via.placeholder.com/400/000000/00ffff?text=HAMAD+ALI" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400 uppercase tracking-widest">About Me</h2>
+            <p class="text-lg text-gray-300 leading-relaxed">
+                I am a passionate Full-Stack Developer specializing in high-performance web systems and mobile applications. 
+                With a strong background in IT and hardware optimization, I build digital experiences that are fast, secure, and visually stunning.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills" class="py-32 px-6 bg-white/[0.02]">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16">
+            <div class="reveal">
+                <h2 class="text-3xl font-bold mb-10 uppercase tracking-tighter">Technical <span class="text-cyan-400">Skills</span></h2>
+                
+                <div class="mb-6">
+                    <div class="flex justify-between font-bold text-xs uppercase"><span>Web Dev (HTML/CSS/JS)</span><span>95%</span></div>
+                    <div class="skill-container"><div class="skill-bar" data-width="95%"></div></div>
+                </div>
+                <div class="mb-6">
+                    <div class="flex justify-between font-bold text-xs uppercase"><span>App Dev (React Native/Expo)</span><span>85%</span></div>
+                    <div class="skill-container"><div class="skill-bar" data-width="85%"></div></div>
+                </div>
+                <div class="mb-6">
+                    <div class="flex justify-between font-bold text-xs uppercase"><span>PC Optimization</span><span>90%</span></div>
+                    <div class="skill-container"><div class="skill-bar" data-width="90%"></div></div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 reveal">
+                <div class="p-8 bg-black border border-white/10 rounded-2xl text-center">
+                    <h3 class="text-cyan-400 text-3xl font-black">D.IT</h3>
+                    <p class="text-xs text-gray-500 uppercase mt-2">Diploma Certified</p>
+                </div>
+                <div class="p-8 bg-black border border-white/10 rounded-2xl text-center">
+                    <h3 class="text-cyan-400 text-3xl font-black">943</h3>
+                    <p class="text-xs text-gray-500 uppercase mt-2">Matric Score</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-16 text-center uppercase tracking-widest">Featured <span class="text-cyan-400">Projects</span></h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white/5 p-8 rounded-3xl reveal border border-white/5 hover:border-cyan-400/50 transition">
+                    <h4 class="font-bold text-xl mb-3 text-cyan-400">Abdullah Javed Cloth House</h4>
+                    <p class="text-gray-400 text-sm">A full-stack e-commerce solution with an integrated admin panel for inventory management.</p>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl reveal border border-white/5 hover:border-cyan-400/50 transition">
+                    <h4 class="font-bold text-xl mb-3 text-cyan-400">Aman Chicken Zone</h4>
+                    <p class="text-gray-400 text-sm">Professional brand identity and digital promotion strategy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        // Loader logic
+        window.addEventListener('load', () => {
+            const bar = document.getElementById('loader-bar');
+            bar.style.width = '100%';
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => document.getElementById('loader').style.display = 'none', 500);
+            }, 1000);
+        });
+
+        // Cursor logic
+        const cursor = document.querySelector('.cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Section Reveal & Skill Bar Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    const bars = entry.target.querySelectorAll('.skill-bar');
+                    bars.forEach(bar => bar.style.width = bar.getAttribute('data-width'));
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Background Particles
+        particlesJS('particles-js', {
+            "particles": {
+                "number": { "value": 50 },
+                "color": { "value": "#00ffff" },
+                "opacity": { "value": 0.2 },
+                "size": { "value": 2 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#00ffff", "opacity": 0.1 },
+                "move": { "enable": true, "speed": 1 }
+            }
+        });
+    </script>
+</body>
+</html>
